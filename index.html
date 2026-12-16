@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>한글 手帳｜BTS 教我韓文・初學學習手帳</title>
+<meta name="theme-color" content="#6B3FA0">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="한글手帳">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%236B3FA0'/><text x='50' y='68' font-size='56' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'>한</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%236B3FA0'/><text x='50' y='68' font-size='56' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'>한</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F5F1FA;--card:#FCFAFE;--ink:#241A35;--mut:#6A5F7E;--line:#D8CCEA;
+  --g:#6B3FA0;--gl:#EADFF7;--in:#4B2A7B;--bad:#B03A2E;--badl:#F6DEDA;
+  --nav-h:68px;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#17121F;--card:#201A2B;--ink:#EEE8F7;--mut:#A89BC0;--line:#3A2D52;
+    --g:#C3A6F0;--gl:#2E2342;--in:#C3A6F0;--bad:#F0907F;--badl:#3A2420;
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans KR","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom,16px))}
+.wrap{max-width:680px;margin:0 auto;padding:16px 16px 36px}
+h1,h2,h3{font-family:"Noto Serif TC","Songti TC",serif;margin:0}
+
+/* Top Hero & App Toolbar */
+.hero{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:6px 0 14px}
+.hero .big{font:700 28px/1.15 "Noto Serif TC","Songti TC",serif;color:var(--g)}
+.hero p{margin:4px 0 0;color:var(--mut);font-size:13px}
+.top-tools{display:flex;gap:6px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+.tool-btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 12px;font:600 12px inherit;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+.tool-btn:hover{background:var(--gl)}
+.lv{text-align:right;font-size:12px;color:var(--mut);flex-shrink:0}
+.lv b{display:block;font:700 18px "Noto Serif TC",serif;color:var(--ink)}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:5px}
+.bar i{display:block;height:100%;background:var(--g);transition:width .4s}
+
+/* Cards & UI Elements */
+button:focus-visible,summary:focus-visible{outline:3px solid var(--in);outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 4px 14px rgba(59,36,92,.04)}
+.card h3{font-size:18px;margin-bottom:4px}
+.sub{color:var(--mut);font-size:13px;margin:0 0 8px}
+ul{margin:8px 0;padding-left:20px}li{margin:4px 0}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 13px;font:inherit;font-size:13px;cursor:pointer;transition:.15s}
+.chip[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff;font-weight:700}
+.days{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.days label{display:flex;align-items:center;gap:6px;font-size:13px;border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer}
+.days input{accent-color:var(--g);width:17px;height:17px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}
+.ko{font:700 21px "Noto Sans KR",sans-serif}
+.zh{color:var(--mut);font-size:14px}
+.say{flex:none;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--g);font-size:17px;cursor:pointer}
+.say:active{background:var(--gl)}
+details{border-bottom:1px solid var(--line);padding:10px 0}
+details:last-child{border:0}
+summary{cursor:pointer;font-weight:700;font-size:16px}
+.ex{background:var(--gl);border-radius:10px;padding:10px 12px;margin-top:8px}
+.ex .ko{font-size:18px}
+.big-btn{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px;font:inherit;color:var(--ink);cursor:pointer}
+.big-btn b{display:block;font-size:16px}.big-btn span{color:var(--mut);font-size:13px}
+.pri{background:var(--g);color:#fff;border:0;border-radius:12px;padding:13px 18px;font:700 15px inherit;cursor:pointer;width:100%;margin-top:12px}
+.pri:active{opacity:.9}
+.opt{display:block;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:13px 14px;margin-top:10px;font:inherit;font-size:16px;color:var(--ink);cursor:pointer}
+.opt.ok{border-color:var(--g);background:var(--gl);font-weight:700}.opt.no{border-color:var(--bad);background:var(--badl)}
+.q{font:700 28px/1.35 "Noto Sans KR","Noto Serif TC",sans-serif;margin:14px 0 4px}
+.hud{display:flex;justify-content:space-between;font-size:14px;color:var(--mut);margin-bottom:6px}
+.fb{margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--gl);font-size:14px}
+.fb.bad{background:var(--badl)}
+.sm{font-size:13px;color:var(--mut)}
+.gt{border-collapse:collapse;width:100%}.gt th,.gt td{border:1px solid var(--line);text-align:center;padding:0;min-width:46px}.gt th{background:var(--gl);font:700 17px "Noto Sans KR",sans-serif;height:42px}.gt th:first-child{position:sticky;left:0;z-index:1}.gt td button{width:100%;height:44px;background:none;border:0;color:var(--ink);font:400 19px "Noto Sans KR",sans-serif;cursor:pointer}
+.gt th button{width:100%;height:100%;min-height:42px;background:none;border:0;color:inherit;font:inherit;cursor:pointer}
+html.army{--g:#6B3FA0;--gl:#EADFF7;--line:#D8CCEA;--bg:#F5F1FA;--card:#FCFAFE}
+@media (prefers-color-scheme:dark){html.army:not([data-theme="light"]){--g:#C3A6F0;--gl:#2E2342;--line:#3A2D52;--bg:#17121F;--card:#201A2B}.chip[aria-pressed=true],.pri{color:#101512}}
+.ab{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:14px;margin-bottom:14px;color:#fff;background:linear-gradient(135deg,#4B2A7B,#8C5CC7)}.ab svg{flex:none}.ab b{font-size:19px}.ab small{display:block;opacity:.9;font-size:12px}
+a.lk{display:inline-flex;align-items:center;gap:4px;margin:6px 8px 6px 0;padding:6px 12px;border-radius:999px;background:var(--gl);color:var(--g);font-weight:700;font-size:13px;text-decoration:none}
+.chk{display:flex;gap:10px;align-items:flex-start;margin:8px 0}.chk input{width:20px;height:20px;accent-color:var(--g);margin-top:3px}
+textarea.nt,input.nt{width:100%;min-height:90px;margin-top:10px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit}
+input.nt{min-height:44px}
+
+/* 3D Flashcard */
+.fc-wrap{perspective:1000px;margin:14px 0}
+.fc-card{position:relative;width:100%;min-height:210px;border-radius:18px;cursor:pointer;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.4,.2,.2,1);box-shadow:0 10px 24px rgba(75,42,123,.1)}
+.fc-card.flipped{transform:rotateY(180deg)}
+.fc-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;border:1px solid var(--line);background:var(--card)}
+.fc-back{background:var(--gl);transform:rotateY(180deg)}
+.fc-word{font:700 32px "Noto Sans KR",sans-serif;color:var(--g)}
+.fc-zh{font:700 20px "Noto Serif TC",serif;margin-bottom:4px}
+.fc-hint{font-size:12px;color:var(--mut);margin-top:12px}
+
+/* Bottom Glass App Navigation */
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;height:var(--nav-h);background:rgba(252,250,254,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);z-index:50;display:flex;justify-content:space-around;align-items:center;padding:4px 6px env(safe-area-inset-bottom,6px)}
+@media (prefers-color-scheme:dark){.bottom-nav{background:rgba(32,26,43,.9)}}
+.bnav-btn{border:0;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--mut);font-size:11px;padding:6px 8px;border-radius:12px;flex:1;cursor:pointer}
+.bnav-btn .ico{font-size:19px;line-height:1.1}
+.bnav-btn[aria-selected=true]{color:var(--g);font-weight:700;background:var(--gl)}
+
+/* Custom Modal & Toast */
+.modal-bg{position:fixed;inset:0;background:rgba(23,18,31,.55);backdrop-filter:blur(4px);z-index:100;display:flex;align-items:center;justify-content:center;padding:16px}
+.modal-box{background:var(--card);border:1px solid var(--line);border-radius:20px;max-width:420px;width:100%;padding:20px;box-shadow:0 20px 44px rgba(0,0,0,.25)}
+.hidden{display:none!important}
+.toast{position:fixed;bottom:82px;left:50%;transform:translateX(-50%);background:#241A35;color:#fff;padding:9px 18px;border-radius:999px;font-size:13px;z-index:120;opacity:0;pointer-events:none;transition:opacity .25s}
+.toast.show{opacity:1}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top-tools">
+    <button class="tool-btn" id="btnShare">📤 分享手帳</button>
+    <button class="tool-btn" id="btnInstall">📲 加到桌面</button>
+    <button class="tool-btn" id="btnApiKey" title="設定 Gemini API 金鑰以啟用雲端 AI 解析">🔑 AI 解析設定</button>
+  </div>
+  <div class="hero">
+    <div><div class="big">BTS 教我韓文</div><p>한글 手帳・初學者韓文入門</p></div>
+    <div class="lv"><b id="lvn"></b><span id="xpt"></span><div class="bar" style="width:116px"><i id="xpb"></i></div></div>
+  </div>
+  <div id="main"></div>
+</div>
+
+<!-- Mobile Bottom Navigation -->
+<nav class="bottom-nav" role="tablist" aria-label="主要導覽">
+  <button class="bnav-btn" role="tab" data-t="plan"><span class="ico">📅</span><span>手帳</span></button>
+  <button class="bnav-btn" role="tab" data-t="learn"><span class="ico">ㄱ</span><span>學習</span></button>
+  <button class="bnav-btn" role="tab" data-t="sg"><span class="ico">💜</span><span>歌曲</span></button>
+  <button class="bnav-btn" role="tab" data-t="tr"><span class="ico">⇄</span><span>翻譯</span></button>
+  <button class="bnav-btn" role="tab" data-t="quiz"><span class="ico">✧</span><span>挑戰</span></button>
+</nav>
+
+<!-- Custom Modal & Toast -->
+<div class="modal-bg hidden" id="modalBg"><div class="modal-box" id="modalBox"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s),sh=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(window._tt);window._tt=setTimeout(()=>t.classList.remove('show'),2400)}
+function showModal(html){$('#modalBox').innerHTML=html;$('#modalBg').classList.remove('hidden')}
+function closeModal(){$('#modalBg').classList.add('hidden')}
+$('#modalBg').onclick=e=>{if(e.target===$('#modalBg'))closeModal()};
+
+/* Share & PWA Install Guides */
+$('#btnShare').onclick=async()=>{
+  const title='한글 手帳｜BTS 教我韓文';
+  const text='推薦你「BTS 教我韓文」學習手帳！從韓文字母、生活單字文法到 BTS 歌曲歌詞單字文法解析，一起輕鬆學韓文 💜';
+  const url=location.href.startsWith('http')?location.href:'';
+  if(navigator.share){
+    try{await navigator.share(url?{title,text,url}:{title,text});return}catch(e){}
+  }
+  const full=url?`${text}\n${url}`:text;
+  showModal(`<h3>📤 分享「BTS 教我韓文」</h3><p class="sub">複製下方訊息傳送到 LINE、IG 或訊息給朋友：</p><textarea id="shTxt" class="nt" readonly>${full}</textarea><div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px"><button class="chip" onclick="closeModal()">關閉</button><button class="chip" aria-pressed="true" id="cpSh">📋 一鍵複製</button></div>`);
+  $('#cpSh').onclick=()=>{const el=$('#shTxt');el.select();navigator.clipboard?.writeText(el.value);toast('已複製分享內容 ✓');closeModal()};
+};
+
+$('#btnInstall').onclick=()=>{
+  showModal(`<h3>📲 新增到手機桌面</h3>
+  <p class="sub">透過獨立網址在手機瀏覽器開啟後，即可加到桌面像 App 一樣使用：</p>
+  <div class="ex"><b>🍎 iPhone / iPad（Safari）</b><br>1. 點擊底部「分享」按鈕（方框＋向上箭頭 ↑）<br>2. 往下滑點選「加入主畫面」→「新增」</div>
+  <div class="ex"><b>🤖 Android（Chrome）</b><br>1. 點擊網址列右上角「⋮」選單<br>2. 點選「加到主畫面」或「安裝應用程式」</div>
+  <button class="pri" onclick="closeModal()">我知道了</button>`);
+};
+
+/* Gemini API Key Config + Local Fallback Engine */
+function getApiKey(){try{return localStorage.getItem('gemini_api_key')||''}catch(e){return ''}}
+$('#btnApiKey').onclick=()=>{
+  const cur=getApiKey();
+  showModal(`<h3>🔑 AI 翻譯與歌詞解析設定</h3>
+  <p class="sub">本手帳內建<b>離線詞庫與文法比對引擎</b>，免設定即可直接使用。若輸入您的 Google Gemini API Key，還可啟用更深度的整段歌詞 AI 文法拆解與自然句型翻譯：</p>
+  <input type="password" id="apiKeyIn" class="nt" placeholder="貼上 AIzaSy... 開頭的 Gemini API Key（選填）" value="${cur}">
+  <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px">
+    <button class="chip" onclick="closeModal()">取消</button>
+    <button class="chip" aria-pressed="true" id="saveKeyBtn">儲存設定</button>
+  </div>`);
+  $('#saveKeyBtn').onclick=()=>{
+    try{localStorage.setItem('gemini_api_key',$('#apiKeyIn').value.trim())}catch(e){}
+    toast('已儲存 AI 設定 ✓');closeModal();
+  };
+};
+
+async function callGeminiJSON(prompt){
+  const key=getApiKey();
+  if(!key)return null;
+  const res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`,{
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({
+      contents:[{parts:[{text:prompt}]}],
+      generationConfig:{responseMimeType:'application/json',temperature:0.3}
+    })
+  });
+  if(!res.ok)throw new Error('API_ERR');
+  const data=await res.json();
+  const txt=data?.candidates?.[0]?.content?.parts?.[0]?.text||'{}';
+  return JSON.parse(txt);
+}
+
+/* Vocabulary & Curriculum Data */
+const W=[
+[1,'안녕하세요','你好','annyeonghaseyo'],[1,'감사합니다','謝謝','gamsahamnida'],[1,'네','是／好','ne'],[1,'아니요','不是','aniyo'],[1,'죄송합니다','對不起','joesonghamnida'],[1,'사람','人','saram'],[1,'물','水','mul'],[1,'한국','韓國','hanguk'],
+[2,'이름','名字','ireum'],[2,'학생','學生','haksaeng'],[2,'친구','朋友','chingu'],[2,'가족','家人','gajok'],[2,'오늘','今天','oneul'],[2,'내일','明天','naeil'],[2,'집','家','jip'],[2,'학교','學校','hakgyo'],
+[3,'먹다','吃','meokda'],[3,'마시다','喝','masida'],[3,'가다','去','gada'],[3,'오다','來','oda'],[3,'보다','看','boda'],[3,'좋다','好／喜歡','jota'],[3,'많이','很多','mani'],[3,'커피','咖啡','keopi'],
+[4,'메뉴','菜單','menyu'],[4,'맛있다','好吃','masitda'],[4,'비싸다','貴','bissada'],[4,'싸다','便宜','ssada'],[4,'화장실','廁所','hwajangsil'],[4,'지하철','地鐵','jihacheol'],[4,'공항','機場','gonghang'],[4,'예약','預約','yeyak']];
+const P=[
+['처음 뵙겠습니다','初次見面','choeum boepgetseumnida'],['잘 부탁드립니다','請多多指教','jal butakdeurimnida'],['잘 먹겠습니다','我開動了','jal meokgetseumnida'],['맛있게 드세요','請慢用','masitge deuseyo'],['얼마예요?','多少錢？','eolmayeyo'],['이거 주세요','請給我這個','igeo juseyo'],['천천히 말해 주세요','請說慢一點','cheoncheonhi malhae juseyo'],['다시 한번 말해 주세요','請再說一次','dasi hanbeon malhae juseyo'],['계산해 주세요','請結帳','gyesanhae juseyo'],['도와주세요','請幫幫我','dowajuseyo']];
+const L=[
+['대박','太猛了／天啊（好壞皆可）','驚訝時最萬用，語氣看情境'],['헐','傻眼／天哪','單音節驚呼，朋友間用'],['꿀잼','超好玩','꿀=蜂蜜，잼=趣味'],['노잼','無聊','꿀잼的反義'],['인정','認同／沒錯','對方說中時回一句'],['갓생','超自律的好生活','God+生，常配 갓생 살기'],['심쿵','心動','心「쿵」一下'],['케바케','看情況（case by case）','縮寫，口語限朋友'],['얼죽아','冰美式喝到死','形容冬天也喝冰的人'],['존맛','超好吃','較粗俗，勿對長輩用']];
+const CN=[['보라해','I purple you（粉絲圈常見的紫色祝福用語）',''],['아미 사랑해요','ARMY，我愛你們','아미＝ARMY（BTS 粉絲名）'],['보고 싶었어요','好想你們／好想見你','過去式，久別重逢時說'],['와 주셔서 감사합니다','謝謝你們來','감사 的敬語說法'],['오늘 정말 즐거웠어요','今天真的很開心',''],['다 같이 불러요','大家一起唱',''],['소리 질러!','大聲喊出來！','演唱會帶動氣氛'],['앵콜','安可',''],['떼창','大合唱','粉絲一起唱'],['응원봉','應援棒／手燈',''],['최애','本命','最愛的成員'],['덕질','追星',''],['입덕','入坑',''],['티켓팅','搶票',''],['직캠','個人直拍','專拍單一成員'],['힘이 됐어요','你們給了我力量','常見感謝句型']],
+VS=[['진짜요?','真的嗎？','對長輩加 요 較禮貌'],['말도 안 돼','不可能吧／太扯了',''],['웃겨요','好好笑',''],['어떡해','怎麼辦（慌張時）',''],['긴장돼요','好緊張',''],['솔직히','老實說','常當開場詞'],['완전','完全／超級','口語強調，如 완전 웃겨'],['케미','化學反應','源自 chemistry'],['티키타카','一搭一唱','默契好的對話'],['웃참','忍住不笑','웃음 참기 縮寫'],['벌칙','懲罰','遊戲輸了的處罰'],['꼴찌','最後一名',''],['자막','字幕','綜藝滿滿字幕，適合學習'],['아재개그','大叔冷笑話',''],['몰래카메라','整人惡作劇','縮寫 몰카 另有偷拍的負面意思，少用']];
+const mk=(l,s)=>s.split('|').map(x=>{const a=x.split(',');return[l,a[0],a[1],'']}),sp=s=>s.split('|').map(x=>x.split(','));
+const T2=mk(2,'시간,時間|약속,約定|병원,醫院|은행,銀行|시장,市場|쇼핑,購物|운동,運動|취미,興趣|생일,生日|선물,禮物|날씨,天氣|계절,季節|여행,旅行|준비하다,準備|만나다,見面|기다리다,等待|배우다,學習|가르치다,教|일하다,工作|쉬다,休息'),
+T3=mk(3,'계획,計畫|경험,經驗|습관,習慣|건강,健康|성격,個性|관심,關心|이유,理由|문제,問題|결과,結果|방법,方法|소개하다,介紹|설명하다,說明|추천하다,推薦|연락하다,聯絡|포기하다,放棄|노력하다,努力'),
+T4=mk(4,'문화,文化|사회,社會|경제,經濟|환경,環境|관계,關係|경쟁,競爭|변화,變化|선택,選擇|비교하다,比較|적응하다,適應'),
+T5=mk(5,'정책,政策|영향,影響|기술,技術|발전,發展|현상,現象|전통,傳統|갈등,衝突|의견,意見|주장하다,主張|분석하다,分析'),
+T6=mk(6,'편견,偏見|양심,良心|이념,理念|관행,慣例|모순,矛盾|고유하다,固有|신중하다,慎重|막연하다,茫然|초래하다,造成|간과하다,忽略'),
+WA=[...W.map(x=>[1,x[1],x[2],x[3]]),...T2,...T3,...T4,...T5,...T6],
+LF={'星期':sp('월요일,星期一|화요일,星期二|수요일,星期三|목요일,星期四|금요일,星期五|토요일,星期六|일요일,星期日|주말,週末|평일,平日'),
+'月份':sp('일월,1 月|이월,2 月|삼월,3 月|사월,4 月|오월,5 月|유월,6 月（不是 육월）|칠월,7 月|팔월,8 月|구월,9 月|시월,10 月（不是 십월）|십일월,11 月|십이월,12 月'),
+'天氣':sp('날씨,天氣|오늘 날씨가 어때요?,今天天氣如何？|맑아요,天氣晴朗|흐려요,陰天|비가 와요,下雨|눈이 와요,下雪|바람이 불어요,吹風|더워요,好熱|추워요,好冷|따뜻해요,溫暖|시원해요,涼爽|태풍,颱風|안개,霧'),
+'數字':sp('일 · 하나,1|이 · 둘,2|삼 · 셋,3|사 · 넷,4|오 · 다섯,5|육 · 여섯,6|칠 · 일곱,7|팔 · 여덟,8|구 · 아홉,9|십 · 열,10'),
+'時間':sp('지금,現在|아침,早上|점심,中午|저녁,傍晚／晚上|밤,夜晚|어제,昨天|오늘,今天|내일,明天|오전,上午|오후,下午|지금 몇 시예요?,現在幾點？|세 시예요,三點了'),
+'顏色':sp('빨간색,紅色|주황색,橘色|노란색,黃色|초록색,綠色|파란색,藍色|보라색,紫色|분홍색,粉紅色|검은색,黑色|하얀색,白色|회색,灰色|갈색,棕色'),
+'方位':sp('위,上面|아래,下面|앞,前面|뒤,後面|옆,旁邊|안,裡面|밖,外面|왼쪽,左邊|오른쪽,右邊|가운데,中間|여기,這裡|저기,那裡'),
+'家人':sp('아버지,父親|어머니,母親|형,哥哥（男生稱呼）|오빠,哥哥（女生稱呼）|누나,姐姐（男生稱呼）|언니,姐姐（女生稱呼）|동생,弟弟／妹妹|할머니,奶奶|할아버지,爺爺|아들,兒子|딸,女兒')};
+
+const GC=[['第一階段','入門骨架（TOPIK 1 級前半）：看懂語序（主詞＋受詞＋動詞），學會自我介紹與日常問答。',[
+['第 1 章｜基本句型與指示代名詞','名詞句肯定與否定：-이에요/예요（是…）、-이/가 아니에요（不是…）|指示詞：이것/그것/저것（這個／那個）、여기/거기/저기（這裡／那裡）|存在與有無：-이/가 있어요（有／在）、-이/가 없어요（沒有／不在）'],
+['第 2 章｜最核心的基本助詞','主題助詞：-은/는（至於…、用來對比或介紹主題）|主格助詞：-이/가（強調主語或搭配存在動詞）|受格助詞：-을/를（動作的對象）|也／還：-도'],
+['第 3 章｜地點、時間與方向助詞','時間與靜態場所：-에（在…時間、去…地方、存在於…）|動作發生地點：-에서（在…地方做某事）|從…到…：-부터 -까지（時間）、-에서 -까지（地點）|方向與工具：-(으)로（往…方向、用…工具或語言）'],
+['第 4 章｜基礎終結語尾與數字系統','日常非格式體敬語：-아요/어요（現在式陳述、疑問、命令）|正式場合敬語：-습니다/습니까|漢字詞數字（日期、金額、電話）vs. 固有詞數字（時間「點」、年齡、量詞）']]],
+['第二階段','生活會話擴充（TOPIK 1 級後半～2 級）：掌握過去／未來式、不規則變化與常見連接詞尾，讓句子能串起來。',[
+['第 5 章｜時態與進行式','過去式：-았어요/었어요（做了…）|未來式／推測：-(으)ㄹ 거예요（將會…）|現在進行式：-고 있어요（正在…）'],
+['第 6 章｜否定表達與能力','短否定：안 + 動詞／形容詞（不…）、못 + 動詞（不能…）|長否定：-지 않아요（不…）、-지 못해요（不能…）|能力與可能：-(으)ㄹ 수 있다/없다（會／不會、能／不能）'],
+['第 7 章｜三大核心連接詞尾','並列與順序：-고（…和…、然後…）|原因與先後：-아서/어서（因為…所以…、做完A接著做B）|轉折與背景：-지만（雖然…但是…）、-(으)ㄴ/는데（…但是…、鋪陳背景）'],
+['第 8 章｜願望、義務、請求與許可','想做某事：-고 싶다（我想…）|必須與應該：-아야/어야 되다/하다（必須…）|請求與建議：-(으)세요（請…）、-(으)ㄹ까요?（我們一起…好嗎？）、-(으)ㅂ시다（一起…吧）|許可與禁止：-아도/어도 되다（可以…）、-(으)면 안 되다（不可以…）'],
+['第 9 章｜七大常見不規則變化','ㅡ、ㄹ、ㅂ、ㄷ、ㅅ、ㅎ、르 不規則變化（學完這些，查詢或套用所有詞尾才不會卡關）'],
+['第 10 章｜定語詞尾（修飾名詞）','形容詞修飾名詞：-(으)ㄴ + 名詞（漂亮的衣服）|動詞修飾名詞：-는（現在進行）、-(으)ㄴ（過去完成）、-(으)ㄹ（未來預定）']]],
+['第三階段','中級進階與細膩語氣（TOPIK 3～4 級）：語氣細微差別、間接引述、被動與使動，以及相似文法辨析。',[
+['第 11 章｜條件、假設與讓步','假設條件：-(으)면（如果…的話）、-다면（萬一…的話）|讓步與轉折：-아도/어도（即使…也…）、-(으)ㄹ지라도（就算…也…）'],
+['第 12 章｜目的、意圖與決定','移動目的：-(으)러 가다/오다（去／來做某事）|意圖與打算：-(으)려고 하다（打算…）、-기로 하다（決定…）|為了…：-기 위해(서)'],
+['第 13 章｜推測、樣態與變化','看起來好像：-아/어 보이다（看起來…）、-(으)ㄴ/는 것 같다（好像…）|狀態改變：-아/어지다（變得…）、-게 되다（變得／結果變成…）|經驗表達：-(으)ㄴ 적이 있다/없다（曾經／不曾…）'],
+['第 14 章｜間接引述（轉述別人說的話）','陳述句轉述：-다고 하다（說…）|疑問句轉述：-냐고 하다（問…）|命令句轉述：-(으)라고 하다（叫人做…）|共動句轉述：-자고 하다（提議一起…）'],
+['第 15 章｜被動與使動表現','被動詞尾：-이/히/리/기-、-아/어지다|使動詞尾：-이/히/리/기/우/구/추-、-게 하다'],
+['第 16 章｜中級相似文法辨析（TOPIK 常考）','原因比較：-아서/어서 vs. -(으)니까 vs. -기 때문에|背景對比：-(으)ㄴ/는데 vs. -지만 vs. -는 반면에|時間順序：-(으)ㄴ 후에 vs. -고 나서 vs. -자마자（一…就…）']]]];
+
+const BAN='<div class="ab"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path d="M12 21s-8-5.3-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.7-8 11-8 11z" fill="currentColor"/></svg><div><b>보라해 💜</b><small>紫色應援・追星學韓文</small></div></div>';
+function fsx(){const D={c:CN,v:VS,p:P}[fs.s];return[D,D[fs.i%D.length]]}
+function bindF(){document.querySelectorAll('[data-fs]').forEach(b=>b.onclick=()=>{fs.s=b.dataset.fs;fs.i=0;learn()});
+$('#fh').onclick=()=>{fs.h=!fs.h;learn()};$('#f1').onclick=()=>say(fsx()[1][0]);$('#f2').onclick=()=>say(fsx()[1][0],.5);$('#f3').onclick=()=>{$('#fk').textContent=fsx()[1][0]};
+$('#fp').onclick=()=>{const n=fsx()[0].length;fs.i=(fs.i+n-1)%n;learn()};$('#fn').onclick=()=>{fs.i=(fs.i+1)%fsx()[0].length;learn()};
+const t=$('#fno');try{t.value=localStorage.getItem('krnote')||''}catch(e){}t.oninput=()=>{try{localStorage.setItem('krnote',t.value)}catch(e){}}}
+const pk=x=>{const t=x.split('：')[1];return t?t.replace(/\(으\)/g,'').replace(/（[^）]*）/g,' , ').replace(/[\/、]/g,' , ').replace(/[^\uAC00-\uD7A3,]+/g,' ').replace(/(\s*,\s*)+/g,', ').replace(/^[\s,]+|[\s,]+$/g,''):''};
+const G=[
+['은/는 主題助詞','提到「話題」時用。名詞有尾音用 은，沒有用 는。','저는 대만 사람이에요.','我是台灣人。'],
+['이에요/예요 是','名詞＋是。有尾音用 이에요，沒有用 예요。','이름이 민수예요.','名字是民秀。'],
+['이/가 主詞助詞','標示動作或狀態的主體。有尾音 이，沒有 가。','날씨가 좋아요.','天氣很好。'],
+['을/를 受詞助詞','標示動作對象。有尾音 을，沒有 를。','커피를 마셔요.','我喝咖啡。'],
+['에／에서 時間地點','에＝去向或時間；에서＝在某地做某事。','도서관에서 공부해요.','在圖書館讀書。'],
+['-아요/어요 禮貌語尾','動詞去掉 다，看最後母音：ㅏ/ㅗ接 아요，其餘接 어요，하다→해요。','먹다 → 먹어요','吃'],
+['안＋動詞 否定','動詞前加 안 就是「不」。','저는 고기를 안 먹어요.','我不吃肉。'],
+['-고 싶어요 想要','動詞詞幹加 -고 싶어요＝想做。','한국에 가고 싶어요.','我想去韓國。']];
+const F=[
+['저는 학생___.',['이에요','예요','를','에서'],0,'학생 有尾音(ㅇ)，用 이에요'],
+['저는 커피___ 마셔요.',['를','에서','예요','에'],0,'受詞助詞，커피 沒尾音用 를'],
+['내일 학교___ 가요.',['를','에','에서','이에요'],1,'去的方向用 에'],
+['도서관___ 공부해요.',['에서','를','이','예요'],0,'在某地做動作用 에서'],
+['날씨___ 좋아요.',['가','를','에서','예요'],0,'主詞 날씨 沒尾音用 가'],
+['저는 김치를 ___.',['먹어요','먹다요','먹예요','먹에요'],0,'먹다 → 먹어요'],
+['커피를 마시___ 싶어요.',['고','는','면','서'],0,'想做…＝ -고 싶어요'],
+['저는 고기를 ___ 먹어요.',['안','를','에','가'],0,'안＋動詞＝不'],
+['물 좀 ___.',['주세요','줘다','주고','줄까'],0,'請給我＝ 주세요'],
+['이름이 지수___.',['예요','이에요','를','에서'],0,'지수 沒尾音用 예요']];
+const LV=['새싹','學員','旅人','開口者','高手'];
+let S={done:{},xp:0};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem('kr')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('kr',JSON.stringify(S))}catch(e){}};
+const say=(t,r)=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.rate=r||.8;speechSynthesis.speak(u)}catch(e){toast('目前裝置不支援語音朗讀')}};
+let tab='plan',cat='a',wk=1,lf='星期',gs=0,fs={s:'c',i:0,h:false},Q=null,wMode='list',wFcIdx=0;
+function hud(){const l=Math.min(4,Math.floor(S.xp/100));$('#lvn').textContent='Lv.'+(l+1)+' '+LV[l];$('#xpt').textContent=S.xp+' XP';$('#xpb').style.width=(S.xp%100)+'%'}
+function nav(t){
+  tab=t;
+  document.documentElement.classList.remove('army');
+  document.querySelectorAll('.bottom-nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));
+  ({plan:plan,learn:learn,quiz:quizHome,tr:translate,sg:songs})[t]();
+  hud();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('.bottom-nav button').forEach(b=>b.onclick=()=>{Q=null;nav(b.dataset.t)});
+
+/* 1. 4-Week Study Plan */
+const WEEKS=[
+['第 1 週：韓文字母與打招呼','目標：能讀出所有字母，學會 8 個生存單字。',['Day 1–2：母音 ㅏㅑㅓㅕㅗㅛㅜㅠㅡㅣ，邊唸邊寫（學習→字母）','Day 3–4：子音 ㄱㄴㄷㄹㅁㅂㅅㅇㅈ 等 14 個＋尾音概念（學習→字母）','Day 5：拼字練習（子音＋母音＋尾音）','週末：複習單字，打一場「單字」挑戰']],
+['第 2 週：自我介紹與基本助詞','目標：用 3 句話介紹自己。',['文法：은/는、이에요/예요、이/가','單字：名字、學生、朋友、家人、今天、明天','片語：처음 뵙겠습니다、잘 부탁드립니다','週末：寫一段自我介紹，打「文法填空」挑戰']],
+['第 3 週：動詞與日常句子','目標：用禮貌語尾說日常動作。',['文法：을/를、에/에서、-아요/어요','文法：안＋動詞、-고 싶어요','單字：吃喝去來看、好、很多、咖啡','片語：잘 먹겠습니다、맛있게 드세요']],
+['第 4 週：旅行情境與俚語','目標：能點餐、問價、問路，聽懂常見流行語。',['單字：菜單、貴／便宜、廁所、地鐵、機場、預約','片語：얼마예요?、이거 주세요、계산해 주세요','俚語：대박、헐、꿀잼、인정 等（注意使用場合）；追星加碼：學習→演唱會、綜藝','週末：打「綜合挑戰」，目標一次 8 題以上']]];
+function plan(){
+  const n=Object.values(S.done).filter(Boolean).length;
+  $('#main').innerHTML=`<div class="card"><h3>每天 25 分鐘節奏</h3><ul><li>5 分鐘：複習昨天的單字（可切換 3D 閃卡）</li><li>8 分鐘：新文法或字母合成練習</li><li>5 分鐘：片語／俚語，出聲跟讀</li><li>4 分鐘：寫 3 個自己的例句</li><li>3 分鐘：一場挑戰賽</li></ul>
+  <p class="sub">整體進度 ${n} / 24　${Math.round(n/24*100)}%</p><div class="bar"><i style="width:${n/24*100}%"></i></div></div>`+
+  WEEKS.map((w,i)=>`<div class="card"><h3>${w[0]}</h3><p class="sub">${w[1]}</p><ul>${w[2].map(x=>`<li>${x}</li>`).join('')}</ul>
+  <div class="days">${['D1','D2','D3','D4','D5','週末'].map((d,j)=>`<label><input type="checkbox" data-k="${i}-${j}" ${S.done[i+'-'+j]?'checked':''}>${d}</label>`).join('')}</div></div>`).join('');
+  document.querySelectorAll('.days input').forEach(c=>c.onchange=()=>{S.done[c.dataset.k]=c.checked;if(c.checked){S.xp+=5;toast('+5 XP！完成今日進度 💜')}save();plan();hud()});
+}
+
+/* 2. Learn (Alphabet, Vocab + 3D Flashcards, Grammar, BTS Concert/Variety, Shadowing) */
+const BL=['ㄱ','ㄴ','ㄷ','ㄹ','ㅁ','ㅂ','ㅅ','ㅇ','ㅈ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ','ㄲ','ㄸ','ㅃ','ㅆ','ㅉ'],BV=['ㅏ','ㅑ','ㅓ','ㅕ','ㅗ','ㅛ','ㅜ','ㅠ','ㅡ','ㅣ','ㅐ','ㅒ','ㅔ','ㅖ','ㅘ','ㅙ','ㅚ','ㅝ','ㅞ','ㅟ','ㅢ'],BT=['','ㄱ','ㄲ','ㄴ','ㄷ','ㄹ','ㅁ','ㅂ','ㅅ','ㅆ','ㅇ','ㅈ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'],
+IL='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ',IV='ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ',IT=' ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ',
+RL={'ㄱ':'g','ㄴ':'n','ㄷ':'d','ㄹ':'r','ㅁ':'m','ㅂ':'b','ㅅ':'s','ㅇ':'','ㅈ':'j','ㅊ':'ch','ㅋ':'k','ㅌ':'t','ㅍ':'p','ㅎ':'h','ㄲ':'kk','ㄸ':'tt','ㅃ':'pp','ㅆ':'ss','ㅉ':'jj'},RV={'ㅏ':'a','ㅑ':'ya','ㅓ':'eo','ㅕ':'yeo','ㅗ':'o','ㅛ':'yo','ㅜ':'u','ㅠ':'yu','ㅡ':'eu','ㅣ':'i','ㅐ':'ae','ㅒ':'yae','ㅔ':'e','ㅖ':'ye','ㅘ':'wa','ㅙ':'wae','ㅚ':'oe','ㅝ':'wo','ㅞ':'we','ㅟ':'wi','ㅢ':'ui'},RT={'':'','ㄱ':'k','ㄲ':'k','ㄴ':'n','ㄷ':'t','ㄹ':'l','ㅁ':'m','ㅂ':'p','ㅅ':'t','ㅆ':'t','ㅇ':'ng','ㅈ':'t','ㅊ':'t','ㅋ':'k','ㅌ':'t','ㅍ':'p','ㅎ':'t'};
+let B={l:'ㅎ',v:'ㅏ',t:'ㄴ'};
+const syl=()=>String.fromCharCode(0xAC00+(IL.indexOf(B.l)*21+IV.indexOf(B.v))*28+(B.t?IT.indexOf(B.t):0));
+function bld(){const ch=(g,a,arr)=>`<div class="sub" style="margin:12px 0 4px">${g}</div><div class="chips" style="margin:0">${arr.map(x=>`<button class="chip" data-b="${a}" data-v="${x}" aria-pressed="${B[a]===x}">${x||'無'}</button>`).join('')}</div>`;
+return `<div class="card"><h3>字母怎麼合成一個字</h3><p class="sub">韓文一個字＝子音＋母音（＋尾音）。點選下面的字母，馬上拼出來並聽發音。</p><div id="bo"></div>${ch('① 選子音（開頭）','l',BL)}${ch('② 選母音','v',BV)}${ch('③ 選尾音（可選「無」）','t',BT)}<p class="sub" id="bxl" style="margin-top:16px"></p><div class="chips" id="bx" style="margin:0"></div></div>`}
+const EX=[['거짓말','謊言'],['말','話／語言／馬'],['말하다','說話'],['한국말','韓語'],['인사말','問候語'],['존댓말','敬語'],['반말','半語（平輩或親密的說法）'],['혼잣말','自言自語'],['나라','國家'],['고기','肉'],['바다','海'],['사랑','愛'],['한국','韓國'],['한글','韓文字'],['물','水'],['학교','學校'],['친구','朋友'],['가족','家人'],['이름','名字'],['사람','人'],['오늘','今天'],['내일','明天'],['커피','咖啡'],['카페','咖啡廳'],['가방','包包'],['나무','樹'],['하늘','天空'],['바나나','香蕉'],['사과','蘋果'],['우유','牛奶'],['아기','嬰兒'],['어머니','母親'],['아버지','父親'],['언니','姐姐（女生稱呼）'],['동생','弟弟／妹妹'],['고양이','貓'],['강아지','小狗'],['시간','時間'],['사진','照片'],['음악','音樂'],['영화','電影'],['김치','泡菜'],['밥','飯'],['집','家'],['길','路'],['차','車／茶'],['비','雨'],['눈','眼睛／雪'],['꽃','花'],['책','書'],['돈','錢'],['문','門'],['방','房間'],['공부','讀書'],['여행','旅行'],['지하철','地鐵'],['화장실','廁所'],['마음','心'],['행복','幸福'],['노래','歌'],['바람','風'],['달','月亮'],['별','星星'],['시장','市場'],['주스','果汁'],['치마','裙子'],['모자','帽子'],['토마토','番茄'],['라면','泡麵'],['두부','豆腐'],['우산','雨傘'],['포도','葡萄'],['코','鼻子'],['택시','計程車'],['휴대폰','手機'],['여자','女生'],['야구','棒球'],['요리','料理'],['은행','銀行'],['유명','有名']];
+function dec(c){const n=c.charCodeAt(0)-0xAC00;return n<0||n>11171?null:[Math.floor(n/588),Math.floor(n%588/28),n%28]}
+function exs(s){const l=IL.indexOf(B.l),v=IV.indexOf(B.v),has=(w,f)=>[...w].some(c=>{const d=dec(c);return d&&f(d,c)});
+const r=EX.filter(x=>has(x[0],(d,c)=>c===s));
+return r.length?['含「'+s+'」的常見字',r.slice(0,8)]:['',[]]}
+function upd(){const s=syl(),vert='ㅏㅑㅓㅕㅣㅐㅒㅔㅖ'.includes(B.v);
+$('#bo').innerHTML=`<div style="text-align:center;padding:10px 0 4px"><div style="font:700 72px/1.1 'Noto Sans KR',sans-serif;color:var(--g)">${s}</div><div class="ko" style="font-size:19px">${B.l} ＋ ${B.v}${B.t?' ＋ '+B.t:''} ＝ ${s}</div><div class="zh">讀音 ${RL[B.l]}${RV[B.v]}${RT[B.t]}　${vert?'母音放在子音右邊':'母音放在子音下方'}${B.t?'，尾音放最底下':''}</div><button class="chip" id="bp" style="margin-top:8px">🔊 聽發音</button></div>`;
+$('#bp').onclick=()=>say(s);
+document.querySelectorAll('[data-b]').forEach(b=>b.setAttribute('aria-pressed',B[b.dataset.b]===b.dataset.v));
+const [lab,r]=exs(s);$('#bxl').textContent=lab?lab+'（點一下聽發音）':'';$('#bx').innerHTML=r.map(x=>`<button class="chip" data-s="${x[0]}">${x[0]} ${x[1]}</button>`).join('');document.querySelectorAll('#bx [data-s]').forEach(b=>b.onclick=()=>say(b.dataset.s))}
+function bind(){document.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{B[b.dataset.b]=b.dataset.v;upd();say(syl())});upd()}
+
+function learn(){
+  const cs=[['a','字母'],['w','單字'],['l','生活用語'],['p','片語'],['s','俚語'],['c','演唱會'],['v','綜藝'],['f','跟讀'],['g','文法']];
+  let h=`<div class="chips">${cs.map(c=>`<button class="chip" data-c="${c[0]}" aria-pressed="${cat===c[0]}">${c[1]}</button>`).join('')}</div>`;
+  const row=(k,z,r)=>`<div class="row"><div><div class="ko">${k}</div><div class="zh">${z}${r?'　'+r:''}</div></div><button class="say" data-s="${k}" aria-label="播放 ${k}">🔊</button></div>`;
+  if(cat==='a'){
+    const V=[['ㅏ','a 啊','아'],['ㅑ','ya 呀','야'],['ㅓ','eo 喔（嘴巴開）','어'],['ㅕ','yeo 唷','여'],['ㅗ','o 歐','오'],['ㅛ','yo 優','요'],['ㅜ','u 烏','우'],['ㅠ','yu 玉','유'],['ㅡ','eu 嘴扁的「ㄜ」','으'],['ㅣ','i 衣','이']],C=[['ㄱ','g/k 近似「ㄍ」','가'],['ㄴ','n 「ㄋ」','나'],['ㄷ','d/t 近似「ㄉ」','다'],['ㄹ','r/l 彈舌「ㄌ」','라'],['ㅁ','m 「ㄇ」','마'],['ㅂ','b/p 近似「ㄅ」','바'],['ㅅ','s 「ㄙ」','사'],['ㅇ','開頭不發音，尾音 ng','아'],['ㅈ','j 近似「ㄐ」','자'],['ㅊ','ch 送氣「ㄑ」','차'],['ㅋ','k 送氣「ㄎ」','카'],['ㅌ','t 送氣「ㄊ」','타'],['ㅍ','p 送氣「ㄆ」','파'],['ㅎ','h 「ㄏ」','하']],lr=(c,d,s)=>`<div class="row"><div><div class="ko">${c}</div><div class="zh">${d}</div></div><button class="say" data-s="${s}" aria-label="播放 ${s}">🔊</button></div>`;
+    h+=`${bld()}<div class="card"><h3>母音 10 個</h3>${V.map(x=>lr(...x)).join('')}</div><div class="card"><h3>子音 14 個</h3><p class="sub">按 🔊 會播放「子音＋ㅏ」的音節。</p>${C.map(x=>lr(...x)).join('')}</div><div class="card"><h3>雙子音 5 個</h3><p class="sub">緊音：發音時喉嚨用力緊縮、不送氣，聲音短促有力。按 🔊 聽「子音＋ㅏ」的音節。</p>${[['ㄲ','kk 緊音，比 ㄱ 更緊更重','까'],['ㄸ','tt 緊音，比 ㄷ 更緊更重','따'],['ㅃ','pp 緊音，比 ㅂ 更緊更重','빠'],['ㅆ','ss 緊音，比 ㅅ 更緊更重','싸'],['ㅉ','jj 緊音，比 ㅈ 更緊更重','짜']].map(x=>lr(...x)).join('')}</div><div class="card"><h3>複合母音 11 個</h3>${[['ㅐ','ae 近似「ㄝ」，和 ㅔ 幾乎同音','애'],['ㅒ','yae 近似「ㄧㄝ」','얘'],['ㅔ','e 近似「ㄝ」','에'],['ㅖ','ye 近似「ㄧㄝ」','예'],['ㅘ','wa 近似「ㄨㄚ」','와'],['ㅙ','wae 近似「ㄨㄝ」','왜'],['ㅚ','oe 近似「ㄨㄝ」','외'],['ㅝ','wo 近似「ㄨㄛ」','워'],['ㅞ','we 近似「ㄨㄝ」','웨'],['ㅟ','wi 近似「ㄨㄧ」','위'],['ㅢ','ui 近似「ㄜㄧ」','의']].map(x=>lr(...x)).join('')}</div><div class="card"><h3>子音 × 母音 綜合表</h3><p class="sub">橫排是母音，直排是子音。點母音或子音聽單音，點格子聽拼在一起的發音。表格可左右滑動。</p><div style="overflow-x:auto"><table class="gt"><tr><th></th>${BV.map(v=>`<th><button data-s="${String.fromCharCode(0xAC00+(IL.indexOf('ㅇ')*21+IV.indexOf(v))*28)}" aria-label="母音 ${v}">${v}</button></th>`).join('')}</tr>${BL.map(l=>`<tr><th><button data-s="${String.fromCharCode(0xAC00+IL.indexOf(l)*21*28)}" aria-label="子音 ${l}">${l}</button></th>${BV.map(v=>{const s=String.fromCharCode(0xAC00+(IL.indexOf(l)*21+IV.indexOf(v))*28);return `<td><button data-s="${s}">${s}</button></td>`}).join('')}</tr>`).join('')}</table></div></div>`;
+  }
+  if(cat==='l'){h+=`<div class="chips">${Object.keys(LF).map(k=>`<button class="chip" data-l="${k}" aria-pressed="${lf===k}">${k}</button>`).join('')}</div>${lf==='數字'?'<p class="sub">左邊漢字音用於日期、電話、金額；右邊固有數字用於個數、年齡。</p>':''}<div class="card">${LF[lf].map(x=>row(x[0],x[1],'')).join('')}</div>`}
+  if(cat==='w'){
+    const list=WA.filter(x=>!wk||x[0]===wk);
+    if(wFcIdx>=list.length)wFcIdx=0;
+    const item=list[wFcIdx];
+    h+=`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px">
+      <p class="sub" style="margin:0">依 TOPIK 常見程度整理</p>
+      <div class="chips" style="margin:0">
+        <button class="chip" data-wm="list" aria-pressed="${wMode==='list'}">📋 列表</button>
+        <button class="chip" data-wm="card" aria-pressed="${wMode==='card'}">🃏 3D閃卡</button>
+      </div>
+    </div>
+    <div class="chips">${[0,1,2,3,4,5,6].map(i=>`<button class="chip" data-w="${i}" aria-pressed="${wk===i}">${i?i+'級':'全部'}</button>`).join('')}</div>`;
+    if(wMode==='list'){
+      h+=`<div class="card">${list.map(x=>row(x[1],x[2],x[3])).join('')}</div>`;
+    }else{
+      h+=`<div class="fc-wrap"><div class="fc-card" id="wFcCard"><div class="fc-face"><div class="fc-word">${item[1]}</div><button class="chip" style="margin-top:12px" data-s="${item[1]}">🔊 聽韓文發音</button><div class="fc-hint">點擊卡片翻面看中文意思 ↻</div></div><div class="fc-face fc-back"><div class="fc-zh">${item[2]}</div><div class="sm">${item[3]||'TOPIK '+item[0]+' 級核心詞彙'}</div><div class="fc-hint">點擊翻回正面 ↺</div></div></div></div>
+      <div style="display:flex;justify-content:center;align-items:center;gap:12px"><button class="chip" id="fcPrev">← 上一張</button><span class="sm">${wFcIdx+1} / ${list.length}</span><button class="chip" id="fcNext">下一張 →</button></div>`;
+    }
+  }
+  if(cat==='p')h+=`<div class="card">${P.map(x=>row(x[0],x[1],x[2])).join('')}</div>`;
+  if(cat==='s')h+=`<p class="sub">俚語多用於朋友之間，對長輩或正式場合請改用禮貌說法。</p><div class="card">${L.map(x=>row(x[0],x[1],x[2])).join('')}</div>`;
+  if(cat==='c'||cat==='v'){const D=cat==='c'?CN:VS;h+=BAN;h+=`<p class="sub">${cat==='c'?'演唱會與追星常用的說法，不是任何藝人的原話。':'綜藝節目常聽到的說法，不是任何節目的原話。'}</p><div class="card">${D.map(x=>row(x[0],x[1],x[2])).join('')}</div>`}
+  if(cat==='f'){const [D,x]=fsx(),nm={c:'演唱會',v:'綜藝',p:'片語'};h+=BAN+`<div class="chips">${Object.keys(nm).map(k=>`<button class="chip" data-fs="${k}" aria-pressed="${fs.s===k}">${nm[k]}</button>`).join('')}<button class="chip" id="fh" aria-pressed="${fs.h}">遮住韓文</button></div><div class="card" style="text-align:center"><p class="sub">${fs.i%D.length+1} / ${D.length}</p><div class="q" id="fk" style="font-size:26px">${fs.h?'🎧 先聽，再跟著念':x[0]}</div><div class="zh">${x[1]}</div><div class="chips" style="justify-content:center;margin:14px 0 8px"><button class="chip" id="f1">🔊 正常</button><button class="chip" id="f2">🐢 慢速</button><button class="chip" id="f3">顯示韓文</button></div><div class="chips" style="justify-content:center;margin:0"><button class="chip" id="fp">上一句</button><button class="chip" id="fn">下一句</button></div><p class="sub" style="margin-top:12px">跟讀步驟：聽一次 → 看著念 → 遮住韓文再念 → 錄下手機語音自己比對。</p></div><div class="card"><h3>看官方字幕影片任務</h3><p class="sub">只看官方公開、有韓文字幕的影片。請前往官方頻道觀看。</p><a class="lk" href="https://www.youtube.com/@BANGTANTV" target="_blank" rel="noopener">▶ 官方頻道 BANGTANTV（YouTube）</a>${['選一支有韓文字幕的影片，先看 3 分鐘','找出 5 個你學過的單字，寫在下面','抄下 1 句常見說法，跟讀 3 次','暫停後遮住字幕，聽一句念一句','回來做「演唱會用語挑戰」'].map(t=>`<label class="chk"><input type="checkbox"><span>${t}</span></label>`).join('')}<textarea id="fno" class="nt" placeholder="在這裡記下 5 個單字和 1 句跟讀句子"></textarea></div>`}
+  if(cat==='g'){const S0=GC[gs];h+=`<div class="chips">${GC.map((s,i)=>`<button class="chip" data-g="${i}" aria-pressed="${gs===i}">${s[0]}</button>`).join('')}</div><p class="sub">${S0[1]}　點 🔊 聽詞尾發音。</p><div class="card">${S0[2].map(c=>`<details><summary>${c[0]}</summary><ul>${c[1].split('|').map(x=>`<li>${x}${pk(x)?` <button class="say" style="width:36px;height:36px;vertical-align:middle;margin-left:6px" data-s="${pk(x)}" aria-label="播放">🔊</button>`:''}</li>`).join('')}</ul></details>`).join('')}</div><p class="sub" style="margin-top:16px">基礎例句（可聽發音）</p>`}
+  if(cat==='g')h+=`<div class="card">${G.map(g=>`<details><summary>${g[0]}</summary><p>${g[1]}</p><div class="ex"><div class="ko">${g[2]}</div><div class="zh">${g[3]}</div></div><button class="chip say-t" data-s="${g[2]}" style="margin-top:8px">🔊 聽例句</button></details>`).join('')}</div>`;
+  $('#main').innerHTML=h;
+  document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{cat=b.dataset.c;learn()});
+  document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{wk=+b.dataset.w;wFcIdx=0;learn()});
+  document.querySelectorAll('[data-wm]').forEach(b=>b.onclick=()=>{wMode=b.dataset.wm;learn()});
+  document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{lf=b.dataset.l;learn()});
+  document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{gs=+b.dataset.g;learn()});
+  document.querySelectorAll('[data-s]').forEach(b=>b.onclick=e=>{e.stopPropagation();say(b.dataset.s)});
+  if($('#wFcCard')){$('#wFcCard').onclick=()=>$('#wFcCard').classList.toggle('flipped');const list=WA.filter(x=>!wk||x[0]===wk);$('#fcPrev').onclick=()=>{wFcIdx=(wFcIdx-1+list.length)%list.length;learn()};$('#fcNext').onclick=()=>{wFcIdx=(wFcIdx+1)%list.length;learn()}}
+  if(cat==='a')bind();
+  if(cat==='f')bindF();
+  document.documentElement.classList.toggle('army',cat==='c'||cat==='v'||cat==='f');
+}
+
+/* 3. Quiz */
+function quizHome(){
+  const m=[['all','綜合挑戰','單字、片語、俚語、文法混合 10 題'],['w','單字挑戰','看字選義、看義選字、聽音選義'],['p','片語挑戰','旅行與社交常用句'],['s','俚語挑戰','流行語意思大考驗'],['l','生活用語挑戰','星期、天氣、數字、時間等'],['c','演唱會用語挑戰','追星與應援用語'],['v','綜藝用語挑戰','綜藝常聽到的說法'],['g','文法填空','選出正確助詞或語尾']];
+  $('#main').innerHTML=`<p class="sub">每題 +10 XP，連續答對 3 題起每題多 +5。3 顆愛心扣完即結束。</p>`+m.map(x=>`<button class="big-btn" data-q="${x[0]}"><b>${x[1]}</b><span>${x[2]}</span></button>`).join('');
+  document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>start(b.dataset.q));
+}
+function vocab(pool){
+  const it=pool[Math.floor(Math.random()*pool.length)],m=Math.floor(Math.random()*3),oth=sh(pool.filter(x=>x!==it)).slice(0,3);
+  const toZh=m!==1,opts=sh([it,...oth]);
+  return{t:m===1?it[1]:m===2?'🔊 聽聽看':it[0],say:m===2?it[0]:null,sub:m===1?'選出韓文':'選出意思',opts:opts.map(o=>toZh?o[1]:o[0]),a:opts.indexOf(it),note:it[0]+' ＝ '+it[1],sy:it[0]}
+}
+function fill(){const f=F[Math.floor(Math.random()*F.length)],o=sh(f[1].map((x,i)=>[x,i===f[2]]));
+  return{t:f[0],sub:'選出正確的助詞或語尾',opts:o.map(x=>x[0]),a:o.findIndex(x=>x[1]),note:f[3]}}
+function start(c){
+  const pools={w:WA.map(x=>[x[1],x[2]]),l:Object.values(LF).flat().map(x=>[x[0],x[1]]),p:P.map(x=>[x[0],x[1]]),s:L.map(x=>[x[0],x[1]]),c:CN.map(x=>[x[0],x[1]]),v:VS.map(x=>[x[0],x[1]])},ks=c==='all'?['w','l','p','s','c','v','g']:[c],qs=[];
+  for(let i=0;i<10;i++){const k=ks[i%ks.length];qs.push(k==='g'?fill():vocab(pools[k]))}
+  Q={qs:sh(qs),i:0,h:3,xp:0,st:0,ok:0,bad:[],done:false};ask();
+}
+function ask(){
+  const q=Q.qs[Q.i];
+  $('#main').innerHTML=`<div class="hud"><span>${Q.i+1} / 10</span><span>${'♥'.repeat(Q.h)||'—'}　連對 ${Q.st}</span><span>+${Q.xp} XP</span></div><div class="bar"><i style="width:${Q.i*10}%"></i></div>
+  <div class="q">${q.t}</div><div class="sm">${q.sub}</div>${q.say?'<button class="chip" id="rp" style="margin-top:8px">再聽一次</button>':''}
+  <div id="os">${q.opts.map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join('')}</div><div id="fb"></div>`;
+  if(q.say){say(q.say);$('#rp').onclick=()=>say(q.say)}
+  document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>pick(+b.dataset.i));
+}
+function pick(i){
+  const q=Q.qs[Q.i],bs=document.querySelectorAll('.opt');
+  bs.forEach(b=>b.disabled=true);bs[q.a].classList.add('ok');
+  let ok=i===q.a;
+  if(ok){Q.st++;Q.ok++;Q.xp+=10+(Q.st>=3?5:0)}else{bs[i].classList.add('no');Q.st=0;Q.h--;Q.bad.push(q)}
+  const end=Q.h===0||Q.i===9;
+  $('#fb').innerHTML=`<div class="fb ${ok?'':'bad'}"><b>${ok?(Q.st>=3?'連對 '+Q.st+' 題！':'答對了'):'再看一次'}</b>　${q.note}</div><button class="pri" id="nx">${end?'看結果':'下一題'}</button>`;
+  $('#nx').onclick=()=>{if(end)fin();else{Q.i++;ask()}};
+}
+function fin(){
+  S.xp+=Q.xp;save();hud();
+  $('#main').innerHTML=`<div class="card"><h3>${Q.ok>=8?'太厲害了':Q.ok>=5?'不錯喔':'繼續加油'}</h3><p>答對 ${Q.ok} 題，獲得 ${Q.xp} XP。</p>
+  ${Q.bad.length?`<p class="sub">需要複習：</p><ul>${Q.bad.map(b=>`<li>${b.note}</li>`).join('')}</ul>`:'<p>全對，沒有需要複習的題目。</p>'}</div>
+  <button class="pri" id="again">再挑戰一次</button><button class="chip" id="bk" style="margin-top:10px">回到挑戰選單</button>`;
+  $('#again').onclick=()=>quizHome();$('#bk').onclick=()=>quizHome();
+}
+
+/* 4. Translation (Gemini AI + Local Dictionary Fallback) */
+let TR={dir:'auto',last:''};
+function localTranslateFallback(text){
+  const clean=text.replace(/[?.!！。？,，]/g,'').trim();
+  const isKo=/[\uAC00-\uD7A3]/.test(clean);
+  const allDict=[
+    ...WA.map(x=>({ko:x[1],zh:x[2],rom:x[3]})),
+    ...P.map(x=>({ko:x[0],zh:x[1],rom:x[2]})),
+    ...L.map(x=>({ko:x[0],zh:x[1],rom:''})),
+    ...CN.map(x=>({ko:x[0],zh:x[1],rom:''})),
+    ...VS.map(x=>({ko:x[0],zh:x[1],rom:''})),
+    ...Object.values(LF).flat().map(x=>({ko:x[0],zh:x[1],rom:''}))
+  ];
+  const exact=allDict.find(d=>d.ko===clean||d.zh.includes(clean));
+  if(exact){
+    return{lang:isKo?'ko':'zh',text:isKo?exact.zh:exact.ko,rom:isKo?'':exact.rom,back:isKo?'':exact.zh,note:'（本機內建詞庫比對結果；若需整句 AI 翻譯，請在上方「🔑 AI 解析設定」填入 Gemini API Key）'};
+  }
+  const matches=allDict.filter(d=>isKo?clean.includes(d.ko):d.zh.includes(clean)).slice(0,5);
+  if(matches.length){
+    return{lang:isKo?'ko':'zh',text:matches.map(m=>isKo?`${m.ko}（${m.zh}）`:`${m.ko}`).join(' / '),rom:'',back:matches.map(m=>m.zh).join('、'),note:'（本機詞庫拆解出以上相關單字；填入 Gemini API Key 可享完整整句翻譯）'};
+  }
+  return{lang:isKo?'ko':'zh',text:isKo?'尚未收錄此句，建議點擊上方「🔑 AI 解析設定」填入 Gemini API Key 啟用完整 AI 翻譯，或使用下方外部翻譯連結。':'尚未收錄此句，建議填入 Gemini API Key 啟用完整 AI 翻譯，或使用下方外部翻譯連結。',rom:'',back:'',note:''};
+}
+
+function translate(){
+  const dn={auto:'自動判斷',zh2ko:'中文 → 韓文',ko2zh:'韓文 → 中文'};
+  $('#main').innerHTML=`<p class="sub">輸入中文或韓文，支援本機詞庫比對與 Gemini AI 自然敬語（해요體）翻譯。</p>
+  <div class="chips">${Object.keys(dn).map(k=>`<button class="chip" data-d="${k}" aria-pressed="${TR.dir===k}">${dn[k]}</button>`).join('')}</div>
+  <textarea id="tin" class="nt" style="min-height:105px;font-size:17px" placeholder="輸入想翻譯的句子，例如：我想點一杯冰美式 或 보고 싶었어요"></textarea>
+  <button class="pri" id="tgo">翻譯</button>
+  <div class="sm" id="tst" style="margin-top:8px" aria-live="polite"></div>
+  <div class="card" id="tout" style="margin-top:12px;display:none">
+    <div class="ko" id="tt" style="font-size:22px"></div>
+    <div class="zh" id="tr2"></div>
+    <div id="tb" class="sm" style="margin-top:6px"></div>
+    <p class="sub" id="tn" style="margin:8px 0 0"></p>
+    <button class="chip" id="tsay" style="margin-top:10px">🔊 聽韓文</button>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <h3>🌐 外部即時翻譯工具</h3>
+    <p class="sub">一鍵帶入文字前往 Naver Papago 翻譯：</p>
+    <button class="chip" id="openPapago">開啟 Papago 翻譯 ↗</button>
+  </div>`;
+  document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{TR.dir=b.dataset.d;document.querySelectorAll('[data-d]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+  $('#tgo').onclick=tgo;
+  $('#tsay').onclick=()=>TR.last&&say(TR.last);
+  $('#openPapago').onclick=()=>{const v=$('#tin').value.trim();window.open('https://papago.naver.com/?sk=auto&tk='+( /[\uAC00-\uD7A3]/.test(v)?'zh-TW':'ko')+'&st='+encodeURIComponent(v),'_blank')};
+}
+
+async function tgo(){
+  const v=$('#tin').value.trim(),st=$('#tst');
+  if(!v){$('#tout').style.display='none';st.textContent='';return}
+  st.textContent='翻譯中…';
+  const dir={auto:'自動判斷輸入語言（中文翻韓文，韓文翻中文）',zh2ko:'中文翻成韓文',ko2zh:'韓文翻成繁體中文'}[TR.dir];
+  const p='你是中韓翻譯。'+dir+'。中翻韓請用自然的口語敬語（해요體）；翻成中文請用繁體中文。只回傳 JSON：{"lang":"輸入語言，zh 或 ko","text":"譯文","rom":"譯文是韓文時給羅馬拼音，否則空字串","back":"譯文是韓文時，把該韓文再翻回繁體中文，否則空字串","note":"一句簡短的用法或語氣提醒"}\n輸入：'+v;
+  try{
+    let r=await callGeminiJSON(p);
+    if(!r)r=localTranslateFallback(v);
+    TR.last=r.lang==='zh'?(r.text||''):(/[\uAC00-\uD7A3]/.test(v)?v:(r.text||''));
+    $('#tout').style.display='block';
+    $('#tt').textContent=r.text||'';
+    $('#tr2').textContent=r.rom||'';
+    $('#tb').textContent=r.back?'回譯中文：'+r.back:'';
+    $('#tn').textContent=r.note||'';
+    st.textContent='';
+  }catch(e){
+    const r=localTranslateFallback(v);
+    $('#tout').style.display='block';$('#tt').textContent=r.text;$('#tn').textContent='（雲端連線失敗，已切換為本機詞庫比對）';st.textContent='';
+  }
+}
+
+/* 5. BTS Songs: Listen, View Lyrics, Analyze Vocab & Grammar */
+const SG=[
+['봄날 (Spring Day)','2017・You Never Walk Alone','主題是思念與等待重逢，用「熬過冬天、等待春天」來比喻。','BTS 봄날 Spring Day Official MV','봄,春天|겨울,冬天|눈,雪|보고 싶다,想念|기다리다,等待|시간,時間|꽃,花','-고 싶다;想…;친구를 만나고 싶어요.;我想見朋友。|-(으)면;如果…就…;봄이 오면 꽃이 펴요.;春天來了花就開。|-아/어도;即使…也…;추워도 괜찮아요.;就算冷也沒關係。|-(으)ㄹ 때까지;直到…;봄이 올 때까지 기다릴게요.;我會等到春天來。'],
+['피 땀 눈물 (Blood Sweat & Tears)','2016・Wings','主題是誘惑、愛與掙扎，標題三個字就是三個基礎單字。','BTS Blood Sweat & Tears Official MV','피,血|땀,汗|눈물,眼淚|유혹,誘惑|달콤하다,甜蜜|사랑,愛|선택,選擇','-(으)ㄹ게요;我會…（承諾）;열심히 할게요.;我會努力。|-지 마세요;請不要…;포기하지 마세요.;請不要放棄。|-아/어 주세요;請幫我…;잠깐 기다려 주세요.;請稍等一下。|-(으)ㄹ 수 있다;能…;저는 할 수 있어요.;我做得到。'],
+['DNA','2017・Love Yourself: Her','主題是把相遇說成命中注定，適合學「原因」與「推測」的說法。','BTS DNA Official MV','운명,命運|처음,第一次|우주,宇宙|영원,永遠|만나다,見面|사랑,愛|끌리다,被吸引','-(이)라서;因為是…所以…;운명이라서 만났어요.;因為是命運才相遇。|-(으)ㄴ 적이 있다;曾經…;비슷한 꿈을 꾼 적이 있어요.;我曾做過類似的夢。|-아/어 보다;試試看…;한번 들어 보세요.;請聽聽看。|-(으)ㄹ 것 같다;好像會…;영원할 것 같아요.;好像會是永遠。'],
+['Fake Love','2018・Love Yourself: Tear','主題是為了愛而改變自己、愛變得不真實，可順便學「거짓」系列單字。','BTS Fake Love Official MV','거짓,虛假|가짜,假的|진짜,真的|변하다,改變|사랑,愛|거짓말,謊言|믿다,相信','-지만;雖然…但是…;사랑하지만 힘들어요.;雖然愛，但很辛苦。|-고 있다;正在…;지금 생각하고 있어요.;我正在想。|-게 되다;變得／結果…;한국어를 좋아하게 됐어요.;我變得喜歡韓語了。|-(으)ㄹ까 봐;怕會…;늦을까 봐 걱정돼요.;怕遲到所以擔心。'],
+['Life Goes On','2020・BE','主題是在疫情期間繼續過日常，用字簡單，適合初學者。','BTS Life Goes On Official MV','일상,日常|하루,一天|계속,繼續|살다,生活|멈추다,停止|괜찮다,沒關係|오늘,今天','-아/어지다;變得…;날씨가 따뜻해졌어요.;天氣變暖了。|-(으)려고 하다;打算…;내일 운동하려고 해요.;我打算明天運動。|-기로 하다;決定…;매일 공부하기로 했어요.;我決定每天讀書。|-(으)ㄴ/는 것 같다;好像…;오늘은 괜찮은 것 같아요.;今天好像還好。'],
+['Dynamite','2020・單曲（英文歌）','整首以英文演唱，主題是明亮、快樂的能量。下面的韓文單字與文法，是搭配「快樂與舞蹈」主題的學習內容。','BTS Dynamite Official MV','빛,光|춤,舞蹈|밤,夜晚|신나다,開心興奮|행복,幸福|반짝이다,閃耀|웃다,笑','-(으)ㄹ까요?;…好嗎？（提議）;같이 춤출까요?;我們一起跳舞好嗎？|-아/어요;禮貌的陳述;오늘 기분이 좋아요.;今天心情很好。|-고 있다;正在…;음악을 듣고 있어요.;我正在聽音樂。|-(으)ㄹ 수 있다;能…;누구나 춤출 수 있어요.;誰都能跳舞。'],
+['Butter','2021・單曲（英文歌）','整首以英文演唱，主題是迷人與自信。下面的韓文內容搭配「魅力、微笑」主題。','BTS Butter Official MV','부드럽다,柔和|매력,魅力|웃음,笑容|마음,心|녹다,融化|반하다,迷上|자신감,自信','-게 되다;變得／結果…;그 노래를 좋아하게 됐어요.;我變得喜歡那首歌了。|-(으)ㄴ/는 것 같다;好像…;분위기가 좋은 것 같아요.;氣氛好像很好。|-아/어 보이다;看起來…;오늘 정말 멋져 보여요.;你今天看起來真帥。|-(으)ㄹ수록;越…越…;들을수록 좋아요.;越聽越喜歡。'],
+['00:00 (Zero O’Clock)','2020・BE','主題是深夜裡的安慰，告訴聽的人「今天也辛苦了」。','BTS 00:00 Zero Oclock','자정,午夜|밤,夜晚|위로,安慰|힘들다,辛苦|괜찮다,沒關係|어둠,黑暗|내일,明天','-(으)ㄴ/는데;…但是／鋪陳背景;밤인데 잠이 안 와요.;已經是夜晚了卻睡不著。|-아/어도 되다;可以…;오늘은 쉬어도 돼요.;今天可以休息。|-(으)ㄹ 거예요;將會…;내일은 괜찮을 거예요.;明天會沒事的。|-(으)니까;因為…所以…;힘드니까 쉬세요.;你辛苦了，所以請休息。'],
+['Epiphany','2018・Love Yourself 結 ‘Answer’（Jin 個人曲）','主題是學會愛自己、接受不完美的自己。','BTS Jin Epiphany','나,我|자신,自己|사랑하다,愛|진심,真心|깨닫다,領悟|빛나다,發光|이해하다,理解','-(으)ㄹ 줄 알다;懂得…、會…;저는 저를 사랑할 줄 알아요.;我懂得愛自己。|-아/어야 하다;必須…;자신을 먼저 사랑해야 해요.;必須先愛自己。|-는 것;把動作變成名詞;사랑하는 것이 중요해요.;愛是很重要的。|-(으)ㄴ 적이 있다;曾經…;저도 그런 적이 있어요.;我也有過那樣的時候。'],
+['Who','2024・Jimin《MUSE》主打單曲','歌詞以英文為主，主題是尋找愛情與對未來戀人的好奇。下面的韓文內容搭配這個主題。','Jimin Who Official MV','사랑,愛|궁금하다,好奇|기다리다,等待|마음,心|만나다,見面|운명,命運|꿈,夢','-(으)ㄴ/는지;是否…、…是誰;그 사람이 누구인지 궁금해요.;我好奇那個人是誰。|-(으)ㄹ 때;在…的時候;잠잘 때 생각나요.;睡覺的時候會想起。|-(으)ㄴ 적이 없다;從未…;만난 적이 없어요.;我從沒見過面。|-고 싶다;想…;꼭 만나고 싶어요.;我很想見到你。'],
+['My You','2018・Love Yourself 結 ‘Answer’（Jungkook 個人曲）','主題是對陪伴自己的那個「你」的感謝與珍惜。','BTS Jungkook My You','너,你|나,我|곁,身邊|고맙다,感謝|함께,一起|행복하다,幸福|소중하다,珍貴','-아/어 주다;為…做…;옆에 있어 줘서 고마워요.;謝謝你陪在我身邊。|-(으)ㄹ게요;我會…（承諾）;늘 곁에 있을게요.;我會一直在你身邊。|-고 싶다;想…;당신과 함께 있고 싶어요.;我想和你在一起。|-아/어서;因為…所以…;네가 있어서 행복해요.;因為有你，我很幸福。']];
+
+let sgi=0;
+const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function getAn(){try{return JSON.parse(localStorage.getItem('kran'+sgi)||'null')}catch(e){return null}}
+
+/* Offline Local Lyrics Analyzer (Fallback when no API Key) */
+function localAnalyzeLyrics(lyricsText){
+  const foundVocab=[],seenW=new Set();
+  const stemMap=[
+    ['보고 싶','보고 싶다','想念'],['기다리','기다리다','等待'],['사랑하','사랑하다','愛'],['사랑해','사랑하다','愛'],
+    ['만나','만나다','見面'],['먹어','먹다','吃'],['마셔','마시다','喝'],['가요','가다','去'],['와요','오다','來'],
+    ['괜찮','괜찮다','沒關係'],['행복','행복하다','幸福'],['힘들','힘들다','辛苦'],['웃어','웃다','笑'],['울지','울다','哭'],
+    ['기억','기억하다','記得'],['믿어','믿다','相信'],['변하','변하다','改變'],['멈추','멈추다','停止'],['살아','살다','生活'],
+    ['고마워','고맙다','感謝'],['미안','미안하다','對不起'],['좋아','좋다','喜歡／好'],['예뻐','예쁘다','漂亮']
+  ];
+  for(const [stem,base,zh] of stemMap){
+    if(lyricsText.includes(stem)&&!seenW.has(base)){seenW.add(base);foundVocab.push({w:base,zh})}
+  }
+  for(const item of WA){
+    if(item[1].length>=2&&lyricsText.includes(item[1])&&!seenW.has(item[1])){
+      seenW.add(item[1]);foundVocab.push({w:item[1],zh:item[2]});
+      if(foundVocab.length>=10)break;
+    }
+  }
+  const grammarRules=[
+    {re:/고\s*싶/,p:'-고 싶다',zh:'想要做某事',ex:'친구를 만나고 싶어요.',exzh:'我想見朋友。'},
+    {re:/고\s*있/,p:'-고 있다',zh:'正在進行某動作',ex:'지금 음악을 듣고 있어요.',exzh:'現在正在聽音樂。'},
+    {re:/(았|었|했)어/,p:'-았어요/었어요',zh:'過去式表達（已經做了…）',ex:'어제 영화를 봤어요.',exzh:'昨天看了電影。'},
+    {re:/(을|ㄹ)\s*거야|거예요|게\b/,p:'-(으)ㄹ 거예요 / -(으)ㄹ게요',zh:'未來推測或說話者的承諾',ex:'내일은 더 좋을 거예요.',exzh:'明天會更好的。'},
+    {re:/지만\b/,p:'-지만',zh:'轉折連接詞（雖然…但是…）',ex:'바쁘지만 행복해요.',exzh:'雖然忙但很幸福。'},
+    {re:/(아|어|해)서\b/,p:'-아서/어서',zh:'原因或動作先後（因為…所以…）',ex:'만나서 반가워요.',exzh:'很高興見到你。'},
+    {re:/(으)?면\b/,p:'-(으)면',zh:'假設條件（如果…的話）',ex:'시간이 있으면 같이 가요.',exzh:'如果有時間的話一起去吧。'},
+    {re:/지\s*마/,p:'-지 마세요',zh:'否定命令（請不要…）',ex:'걱정하지 마세요.',exzh:'請不要擔心。'},
+    {re:/(은|는)\b/,p:'-은/는',zh:'主題助詞（標示句子主題或對比）',ex:'오늘은 날씨가 좋아요.',exzh:'今天天氣很好。'},
+    {re:/(을|를)\b/,p:'-을/를',zh:'受格助詞（標示動作對象）',ex:'한국어를 공부해요.',exzh:'我學韓文。'}
+  ];
+  const foundGrammar=[];
+  for(const g of grammarRules){
+    if(g.re.test(lyricsText)){
+      foundGrammar.push({p:g.p,zh:g.zh,ex:g.ex,exzh:g.exzh});
+      if(foundGrammar.length>=6)break;
+    }
+  }
+  return{vocab:foundVocab.slice(0,10),grammar:foundGrammar};
+}
+
+function fillSg(){
+  const s=SG[sgi],an=getAn(),tg=t=>t?' <span class="sm" style="background:var(--gl);padding:2px 7px;border-radius:99px;color:var(--g)">歌詞解析</span>':'';
+  const r2=(k,z,t)=>`<div class="row"><div><div class="ko" style="font-size:20px">${esc(k)}${tg(t)}</div><div class="zh">${esc(z)}</div></div><button class="say" data-s="${esc(k)}" aria-label="播放 ${esc(k)}">🔊</button></div>`;
+  const gd=(p,z,ex,exz,t)=>`<details><summary>${esc(p)}　${esc(z)}${tg(t)}</summary><div class="ex"><div class="ko">${esc(ex)}</div><div class="zh">${esc(exz)}</div></div><button class="chip" data-s="${esc(ex)}" style="margin-top:8px">🔊 聽例句</button></details>`;
+  $('#vl').innerHTML=s[4].split('|').map(x=>{const a=x.split(',');return r2(a[0],a[1],0)}).join('')+((an&&an.vocab)||[]).map(x=>r2(x.w,x.zh,1)).join('');
+  $('#gl').innerHTML=s[5].split('|').map(x=>{const a=x.split(';');return gd(a[0],a[1],a[2],a[3],0)}).join('')+((an&&an.grammar)||[]).map(g=>gd(g.p,g.zh,g.ex,g.exzh,1)).join('');
+}
+
+function songs(){
+  document.documentElement.classList.add('army');
+  const s=SG[sgi];
+  $('#main').innerHTML=BAN+`<div class="chips">${SG.map((x,i)=>`<button class="chip" data-sg="${i}" aria-pressed="${sgi===i}">${x[0].split(' (')[0]}</button>`).join('')}</div>
+  <div class="card">
+    <h3>${s[0]}</h3>
+    <p class="sub">${s[1]}</p>
+    <p>${s[2]}</p>
+    <div style="margin-top:10px">
+      <a class="lk" href="https://www.youtube.com/results?search_query=${encodeURIComponent(s[3])}" target="_blank" rel="noopener">▶ YouTube 聽歌</a>
+      <a class="lk" href="https://search.naver.com/search.naver?query=${encodeURIComponent(s[0].split(' (')[0]+' 방탄소년단 가사')}" target="_blank" rel="noopener">📄 Naver 看歌詞</a>
+      <a class="lk" href="https://genius.com/search?q=${encodeURIComponent('BTS '+s[0].split(' (')[0])}" target="_blank" rel="noopener">🎵 Genius 歌詞</a>
+    </div>
+  </div>
+  <div class="card">
+    <h3>我的歌詞與單字文法解析</h3>
+    <p class="sub">從上方「Naver / Genius 看歌詞」複製韓文歌詞貼在下方，點擊解析即可自動提取重點單字與文法並加入下方學習清單。</p>
+    <textarea id="lyr" class="nt" style="min-height:170px;font-size:16px;line-height:1.75" maxlength="6000" placeholder="貼上這首歌的韓文歌詞…" aria-label="我的歌詞"></textarea>
+    <div id="lview" style="display:none;white-space:pre-wrap;font-size:16px;line-height:1.85;padding:12px;border:1px solid var(--line);border-radius:12px;margin-top:10px;background:var(--bg)"></div>
+    <div class="chips" style="margin:10px 0 0">
+      <button class="chip" id="lsv">💾 儲存歌詞</button>
+      <button class="chip" id="led" style="display:none">✏️ 編輯歌詞</button>
+      <button class="chip" id="lclr" style="display:none">🗑️ 清除解析</button>
+    </div>
+    <button class="pri" id="lgo">✨ 解析歌詞單字與文法</button>
+    <div class="sm" id="lst" style="margin-top:8px" aria-live="polite"></div>
+  </div>
+  <div class="card">
+    <h3>本曲單字與文法清單</h3>
+    <h3 style="font-size:16px;margin-top:10px;color:var(--g)">📚 核心與解析單字</h3>
+    <div id="vl"></div>
+    <h3 style="font-size:16px;margin-top:16px;color:var(--g)">✎ 核心與解析文法</h3>
+    <div id="gl"></div>
+  </div>`;
+  fillSg();
+  document.querySelectorAll('[data-sg]').forEach(b=>b.onclick=()=>{sgi=+b.dataset.sg;songs()});
+  document.querySelectorAll('#main [data-s]').forEach(b=>b.onclick=()=>say(b.dataset.s));
+  const ly=$('#lyr'),lv=$('#lview'),sv=$('#lsv'),ed=$('#led'),clr=$('#lclr'),lk='krly'+sgi;
+  const show=t=>{
+    lv.textContent=t;
+    lv.style.display=t?'block':'none';
+    ly.style.display=t?'none':'block';
+    ed.style.display=t?'inline-block':'none';
+    sv.style.display=t?'none':'inline-block';
+    clr.style.display=(t||getAn())?'inline-block':'none';
+  };
+  let sd='';try{sd=localStorage.getItem(lk)||''}catch(e){}
+  ly.value=sd;show(sd);
+  sv.onclick=()=>{
+    const t=ly.value.trim();
+    try{localStorage.setItem(lk,t)}catch(e){}
+    show(t);
+    toast(t?'歌詞已儲存 ✓':'已清除歌詞');
+  };
+  ed.onclick=()=>{ly.value=lv.textContent;show('');$('#lst').textContent='';ly.focus()};
+  clr.onclick=()=>{
+    try{localStorage.removeItem('kran'+sgi)}catch(e){}
+    fillSg();
+    document.querySelectorAll('#vl [data-s],#gl [data-s]').forEach(b=>b.onclick=()=>say(b.dataset.s));
+    toast('已清除本曲解析結果');
+  };
+  $('#lgo').onclick=lan;
+}
+
+async function lan(){
+  const v=(($('#lyr').style.display==='none'?$('#lview').textContent:$('#lyr').value)||'').trim();
+  const st=$('#lst');
+  if(!v){toast('請先貼上韓文歌詞喔！');return}
+  try{localStorage.setItem('krly'+sgi,v)}catch(e){}
+  st.textContent='正在解析單字與文法…';
+  const p='你是韓文老師。以下是學習者貼上的韓文歌詞，請只做學習分析：列出最多 10 個重點單字（用原形）與最多 6 個文法點。不要逐句重現或翻譯整首歌詞，文法例句請你自己造新的日常句子。只回傳 JSON：{"vocab":[{"w":"單字原形","zh":"繁體中文意思"}],"grammar":[{"p":"文法型態","zh":"中文說明","ex":"你造的韓文例句","exzh":"例句中文"}]}\n歌詞：'+v;
+  try{
+    let r=await callGeminiJSON(p);
+    let modeLabel='AI 深度解析';
+    if(!r){
+      r=localAnalyzeLyrics(v);
+      modeLabel='本機詞庫與文法引擎解析';
+    }
+    try{localStorage.setItem('kran'+sgi,JSON.stringify({vocab:(r.vocab||[]).slice(0,12),grammar:(r.grammar||[]).slice(0,8)}))}catch(e){}
+    fillSg();
+    document.querySelectorAll('#vl [data-s],#gl [data-s]').forEach(b=>b.onclick=()=>say(b.dataset.s));
+    st.textContent=`✅ ${modeLabel}完成！已合併至下方「本曲單字與文法清單」。`;
+    toast('歌詞解析完成 ✓');
+    $('#vl').scrollIntoView({behavior:'smooth'});
+  }catch(e){
+    const r=localAnalyzeLyrics(v);
+    try{localStorage.setItem('kran'+sgi,JSON.stringify(r))}catch(e){}
+    fillSg();
+    document.querySelectorAll('#vl [data-s],#gl [data-s]').forEach(b=>b.onclick=()=>say(b.dataset.s));
+    st.textContent='✅ 已透過本機詞庫完成解析並合併至下方清單。';
+  }
+}
+
+nav('sg');
+</script>
+</body>
+</html>
